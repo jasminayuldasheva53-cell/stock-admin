@@ -1,4 +1,6 @@
 const KEY = 'sklad-token';
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 export const getToken = () => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } };
 export const setToken = (t) => { try { t ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY); } catch { /* */ } };
 export const newKey = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
@@ -11,7 +13,7 @@ export class ApiError extends Error {
 export async function api(method, path, body, { key, raw } = {}) {
   let res;
   try {
-    res = await fetch(`/api${path}`, {
+    res = await fetch(`${API_URL}/api${path}`, {
       method,
       headers: {
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
