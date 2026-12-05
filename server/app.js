@@ -1,6 +1,7 @@
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
+import cors from 'cors'; // CORS uchun qo'shildi
 
 import { PERMS, authenticate, hashPassword, permissionsOf, publicUser, signToken, verifyPassword, requirePerm } from './auth.js';
 import { HttpError, UNITS, bad, forbidden, localDate, notFound } from './util.js';
@@ -48,6 +49,13 @@ const redactSale = (u, s) => {
 export function createApp(db, { staticDir = null, clock = () => new Date() } = {}) {
   const app = express();
   app.disable('x-powered-by');
+
+  // CORS sozlamalari: Netlify domeningizga ruxsat berish
+  app.use(cors({
+    origin: 'https://wonderful-twilight-4b4691.netlify.app',
+    credentials: true,
+  }));
+
   app.use(express.json({ limit: '2mb' }));
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
