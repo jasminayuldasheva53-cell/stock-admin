@@ -51,7 +51,9 @@ if (args.includes('--exit')) process.exit(0);
 
 const staticDir = path.join(here, '..', 'dist');
 const app = createApp(db, { staticDir });
-const server = app.listen(port, () => {
+
+// Render uchun 0.0.0.0 manzili qo'shildi
+const server = app.listen(port, '0.0.0.0', () => {
   console.log(`Sklad Pro API: http://localhost:${port}${fs.existsSync(staticDir) ? '  (frontend ham shu manzilda)' : ''}`);
 });
 
