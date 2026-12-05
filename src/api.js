@@ -13,7 +13,7 @@ export class ApiError extends Error {
 export async function api(method, path, body, { key, raw } = {}) {
   let res;
   try {
-    res = await fetch(`${API_URL}/api${path}`, {
+    res = await fetch(`${API_URL}/api${path}`, {  // <--- BU QATOR O'ZGARTIRILDI
       method,
       headers: {
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
